@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Checkout - Fixed UI</title>
+  <link rel="stylesheet" href="styles.fixed.css" />
+  <script src="app.fixed.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Checkout</h1>
+    <section class="checkout">
+      <form id="addressForm" aria-label="address-form">
+        <label for="name">Name</label>
+        <input id="name" type="text" aria-required="true" placeholder="Full name" />
+        <label for="address">Address</label>
+        <input id="address" type="text" aria-required="true" placeholder="Street, Apt" />
+        <label for="city">City</label>
+        <input id="city" type="text" placeholder="City" />
+        <label for="postal">Postal</label>
+        <input id="postal" type="text" placeholder="ZIP" />
+      </form>
+    </section>
+
+    <aside class="payment-panel" role="complementary" aria-label="payment-panel">
+      <div class="summary" aria-hidden="false">Order total: $49.99</div>
+      <button id="confirm" class="confirm" aria-label="Confirm Payment">Confirm Payment</button>
+    </aside>
+  </main>
+</body>
+</html>
