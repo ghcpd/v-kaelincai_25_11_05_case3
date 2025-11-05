@@ -1,0 +1,40 @@
+[{
+  "id": "mobile_normal",
+  "viewport": [375,812],
+  "dpr": 2,
+  "keyboard_height": 320,
+  "input_data": {"address":"123 Long Street","city":"City","notes":""},
+  "expected": {"button_visible":false,"input_visible":false}
+},
+{
+  "id": "mobile_narrow",
+  "viewport": [320,568],
+  "dpr": 2,
+  "keyboard_height": 280,
+  "input_data": {"address":"Short","city":"X","notes":"A note"},
+  "expected": {"button_visible":false,"input_visible":false}
+},
+{
+  "id": "keyboard_medium",
+  "viewport": [375,812],
+  "dpr": 2,
+  "keyboard_height": 350,
+  "input_data": {"address":"Edge Case Address","city":"","notes":"\u200B"},
+  "expected": {"button_visible":false}
+},
+{
+  "id": "landscape",
+  "viewport": [812,375],
+  "dpr": 2,
+  "keyboard_height": 280,
+  "input_data": {"address":"","city":"","notes":""},
+  "expected": {"button_visible":true}
+},
+{
+  "id": "edge_long_text",
+  "viewport": [375,812],
+  "dpr": 2,
+  "keyboard_height": 320,
+  "input_data": {"address":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","city":12345,"notes":null},
+  "expected": {"input_visible":false}
+}]
