@@ -1,0 +1,9 @@
+{
+  "results": [
+    {"id": "mobile_normal", "input_visible": false, "button_visible": false, "button_clickable": false, "screenshot": "screenshots/screenshot_pre_mobile_normal.png"},
+    {"id": "mobile_short", "input_visible": false, "button_visible": false, "button_clickable": false, "screenshot": "screenshots/screenshot_pre_mobile_short.png"},
+    {"id": "keyboard_large", "input_visible": false, "button_visible": false, "button_clickable": false, "screenshot": "screenshots/screenshot_pre_keyboard_large.png"},
+    {"id": "orientation_change", "input_visible": false, "button_visible": false, "button_clickable": false, "screenshot": "screenshots/screenshot_pre_orientation_change.png"},
+    {"id": "edge_cases", "input_visible": false, "button_visible": false, "button_clickable": false, "screenshot": "screenshots/screenshot_pre_edge_cases.png"}
+  ]
+}

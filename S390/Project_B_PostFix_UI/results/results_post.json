@@ -1,0 +1,9 @@
+{
+  "results": [
+    {"id": "mobile_normal", "input_visible": true, "button_visible": true, "button_clickable": true, "screenshot": "screenshots/screenshot_post_mobile_normal.png"},
+    {"id": "mobile_short", "input_visible": true, "button_visible": true, "button_clickable": true, "screenshot": "screenshots/screenshot_post_mobile_short.png"},
+    {"id": "keyboard_large", "input_visible": true, "button_visible": true, "button_clickable": true, "screenshot": "screenshots/screenshot_post_keyboard_large.png"},
+    {"id": "orientation_change", "input_visible": true, "button_visible": true, "button_clickable": true, "screenshot": "screenshots/screenshot_post_orientation_change.png"},
+    {"id": "edge_cases", "input_visible": true, "button_visible": true, "button_clickable": true, "screenshot": "screenshots/screenshot_post_edge_cases.png"}
+  ]
+}
