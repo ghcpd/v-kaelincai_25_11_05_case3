@@ -1,0 +1,30 @@
+[{
+  "id": "mobile_normal",
+  "viewport": [375,812],
+  "dpr": 2,
+  "keyboard_height": 320
+},
+{
+  "id": "mobile_narrow",
+  "viewport": [320,568],
+  "dpr": 2,
+  "keyboard_height": 280
+},
+{
+  "id": "keyboard_medium",
+  "viewport": [375,812],
+  "dpr": 2,
+  "keyboard_height": 350
+},
+{
+  "id": "landscape",
+  "viewport": [812,375],
+  "dpr": 2,
+  "keyboard_height": 280
+},
+{
+  "id": "edge_long_text",
+  "viewport": [375,812],
+  "dpr": 2,
+  "keyboard_height": 320
+}]

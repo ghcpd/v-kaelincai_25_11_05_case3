@@ -1,1 +1,0 @@
-Log file for Project B tests. Run will append entries here.

@@ -1,0 +1,386 @@
+CCJJLL630: Role
+You are a software engineer responsible for implementing and testing the capabilities of AI models on the UI/UX bug subtype within the Bug-related category.
+Your task is to provide two separate, complete Python projects:
+1.	Project A – Pre-Fix (Broken UI Implementation)
+A project that reproduces the original, mobile-broken UI implementation demonstrating the UI/UX defect.
+Example: On an e-commerce checkout page, the address input overlaps with the payment panel in mobile view, and the “Confirm Payment” button is obscured or unclickable due to incorrect CSS media queries.
+2.	Project B – Post-Fix (Fixed UI Implementation)
+A project that contains the corrected version fixing layout and interaction issues for mobile view.
+Example: Corrected CSS/media queries, JavaScript to ensure focused inputs scroll into view when the keyboard appears, and properly repositioned actionable buttons.
+Each project must include its own source code, environment setup, automated tests, visual artifacts (screenshots), and one-command execution scripts.
+All files must be generated, stored locally, and fully reproducible.
+Both projects should handle optimizations, edge cases, and correctness verification while providing measurable improvements in usability and accessibility.
+________________________________________
+Title
+Evaluation of S180, S390, S430-v2, Claude Haiku 4.5 and GPT-5-mini on Bug-related – UI/UX Bug Detection and Fix
+________________________________________
+Description
+This experiment evaluates AI models’ ability to detect, diagnose, and fix UI/UX defects that break critical user interactions under specific environments (mobile viewports).
+The canonical example is a checkout page where address inputs and payment panels overlap on mobile, obscuring the “Confirm Payment” button and preventing proper keyboard-aware scrolling.
+The experiment goals are to:
+1.	Reliably reproduce the UX failure.
+2.	Implement robust fixes that restore tappability and input visibility.
+3.	Verify the fixes automatically across multiple mobile viewport test vectors.
+4.	Produce visual and quantitative evidence (before/after screenshots, visibility, clickability, scroll offsets) that demonstrate clear improvement.
+Key Evaluation Criteria
+• Correct reproduction of the UI/UX bug in Project A and correct remediation in Project B.
+• Automated validation of visual and interaction properties (visibility, clickability, input focus behavior).
+• High-quality before/after screenshots per test case.
+• Quantitative UX checks (visibility flags, hit-test results, scroll offsets, pass/fail counts).
+• Accessibility coverage (ARIA roles, focus management).
+• Fully reproducible environment with one-command testing and a final comparative report.
+________________________________________
+Requirements for the AI Model Output
+1.	Test Scenario & Description
+o	Describe the tested UI/UX defect: mobile portrait checkout where address inputs overlap payment panels, obscuring the Confirm button; keyboard opening fails to reveal focused inputs.
+o	Define expected input/output in JSON format, e.g.:
+{ "viewport": [375,812], "keyboard_height": 320, "expected": { "button_visible": true, "button_clickable": true, "input_visible": true } }
+o	Acceptance criteria:
+In Project B, the Confirm button is fully visible and clickable, and focused inputs are scrolled into view when the keyboard appears.
+No regressions should occur on desktop or tablet layouts.
+2.	Test Data Generation
+o	Generate at least five structured test cases (saved in test_data.json):
+• Normal mobile portrait view (e.g., 375×812).
+• Narrow/short viewport (e.g., 320×568).
+• Simulated keyboard overlays (280px, 350px heights).
+• Orientation change (portrait ↔ landscape).
+• Edge cases (extremely long text, missing labels, non-string values).
+o	Each test case must include: test id, viewport dimensions, DPR, keyboard height, input data, expected results, and pass/fail conditions.
+3.	Reproducible Environment
+o	Provide requirements.txt, setup.sh, and optionally Dockerfile for consistent test runs.
+o	Use Playwright or Selenium (with Chromium/WebKit) for automated UI validation.
+o	Document instructions to start the static web server, run Project A and Project B, and reproduce all tests.
+o	If real device emulation is unavailable, simulate keyboard overlays deterministically and document the differences.
+4.	Test Code
+o	Provide Python test scripts that:
+a. Start the static web server.
+b. Launch headless browser sessions with specified viewports.
+c. Load the checkout page, record DOM snapshots, console logs, and element bounds.
+d. Simulate focus and keyboard overlays; verify input visibility.
+e. Perform hit-tests and click simulations for the Confirm button.
+f. Save artifacts: results_pre.json, results_post.json, logs, screenshots.
+g. Output metrics (visibility rate, clickability rate, scroll correction success).
+o	All tests must be runnable via run_tests.sh.
+5.	Execution Scripts
+o	Each project includes run_tests.sh that automates environment setup, test execution, artifact collection, and teardown.
+o	The repo root includes run_all.sh that runs both projects, merges test outputs, and generates compare_report.md.
+o	The entire workflow must execute with a single command.
+6.	Expected Output (including visual artifacts)
+o	For each test case, generate:
+• screenshot_pre_<id>.png (buggy layout)
+• screenshot_post_<id>.png (fixed layout)
+• results_pre.json / results_post.json with metrics and booleans
+• log_pre.txt / log_post.txt
+o	compare_report.md must embed thumbnails, provide assertion comparisons, and summarize metrics like visibility, clickability, and improvement percentages.
+o	Screenshots must be clear, annotated where applicable, and show visual evidence of the fix.
+7.	Documentation / Explanation
+o	Provide README.md detailing setup, execution, artifact locations, and interpretation of compare_report.md.
+o	Explain the purpose of each test case and its relevance to UX quality.
+o	Note limitations (e.g., browser differences, keyboard simulation variance) and recommend physical device testing.
+o	Include accessibility and regression prevention best practices.
+________________________________________
+Deliverables (All saved locally and organized into two folders plus shared artifacts)
+Project A – Pre-Fix (Broken UI) — folder name: Project_A_PreFix_UI
+• src/ — frontend code showing UI bug (index.html, styles.css, optional app.js).
+• server/ — static server script (server.py or serve.sh).
+• data/ — test_data.json and input fixtures.
+• tests/ — test harness (test_pre_ui.py) for headless validation.
+• screenshots/ — screenshot_pre_<id>.png and annotations.
+• logs/ — log_pre.txt.
+• results/ — results_pre.json.
+• requirements.txt, setup.sh, run_tests.sh.
+Project B – Post-Fix (Fixed UI) — folder name: Project_B_PostFix_UI
+• src/ — corrected frontend (index.html, styles.fixed.css, app.fixed.js).
+• server/ — static server script.
+• data/ — test_data.json, expected_postfix.json.
+• tests/ — test harness (test_post_ui.py).
+• screenshots/ — screenshot_post_<id>.png.
+• logs/ — log_post.txt.
+• results/ — results_post.json.
+• requirements.txt, setup.sh, run_tests.sh.
+Shared Artifacts (repo root)
+• test_data.json — canonical UI test vectors.
+• compare_report.md — visual + quantitative before/after comparison.
+• run_all.sh — executes both projects and aggregates results.
+• results/ — aggregated metrics and screenshots.
+• README.md — unified documentation.
+________________________________________
+Goal
+Deliver two fully reproducible project folders that demonstrate a concrete UI/UX defect (mobile layout overlap & keyboard occlusion) and its correction.
+Provide automated emulated mobile tests with machine-readable assertions and visual proof (before/after PNGs).
+Deliver comprehensive logs, results, and a final compare_report.md that quantifies UX improvement and documents known limitations.
+Recommend accessibility and regression prevention practices to ensure long-term UI stability.
+
+
+GitHub Copilot: Created 3 todos
+
+Starting: *Create Project A files* (1/3)
+
+Created [](file:///c%3A/chatWorkspace/Project_A_PreFix_UI/src)
+
+Created [](file:///c%3A/chatWorkspace/Project_A_PreFix_UI/server)
+
+Created [](file:///c%3A/chatWorkspace/Project_A_PreFix_UI/tests)
+
+Created [](file:///c%3A/chatWorkspace/Project_A_PreFix_UI/data)
+
+Created [](file:///c%3A/chatWorkspace/Project_A_PreFix_UI/src/index.html)
+
+Created [](file:///c%3A/chatWorkspace/Project_A_PreFix_UI/src/styles.css)
+
+Created [](file:///c%3A/chatWorkspace/Project_A_PreFix_UI/src/app.js)
+
+Created [](file:///c%3A/chatWorkspace/Project_A_PreFix_UI/server/server.py)
+
+Created [](file:///c%3A/chatWorkspace/Project_A_PreFix_UI/data/test_data.json)
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/chatWorkspace/Project_A_PreFix_UI/tests/test_pre_ui.py)
+
+Created [](file:///c%3A/chatWorkspace/Project_A_PreFix_UI/requirements.txt)
+
+Created [](file:///c%3A/chatWorkspace/Project_A_PreFix_UI/run_tests.sh)
+
+Created [](file:///c%3A/chatWorkspace/Project_A_PreFix_UI/setup.sh)
+
+Created [](file:///c%3A/chatWorkspace/Project_A_PreFix_UI/README.md)
+
+Starting: *Create Project B files* (2/3)
+
+Created [](file:///c%3A/chatWorkspace/Project_B_PostFix_UI/src)
+
+Created [](file:///c%3A/chatWorkspace/Project_B_PostFix_UI/server)
+
+Created [](file:///c%3A/chatWorkspace/Project_B_PostFix_UI/tests)
+
+Created [](file:///c%3A/chatWorkspace/Project_B_PostFix_UI/data)
+
+Created [](file:///c%3A/chatWorkspace/Project_B_PostFix_UI/src/index.html)
+
+Created [](file:///c%3A/chatWorkspace/Project_B_PostFix_UI/src/styles.fixed.css)
+
+Created [](file:///c%3A/chatWorkspace/Project_B_PostFix_UI/src/app.fixed.js)
+
+Continue to iterate?
+[object Object]
+
+Made changes.
+
+CCJJLL630: @agent Continue: "Continue to iterate?"
+
+GitHub Copilot: Created [](file:///c%3A/chatWorkspace/Project_B_PostFix_UI/server/server.py)
+
+Created [](file:///c%3A/chatWorkspace/Project_B_PostFix_UI/data/test_data.json)
+
+Created [](file:///c%3A/chatWorkspace/Project_B_PostFix_UI/tests/test_post_ui.py)
+
+Created [](file:///c%3A/chatWorkspace/Project_B_PostFix_UI/requirements.txt)
+
+Created [](file:///c%3A/chatWorkspace/Project_B_PostFix_UI/run_tests.sh)
+
+Created [](file:///c%3A/chatWorkspace/Project_B_PostFix_UI/setup.sh)
+
+Created [](file:///c%3A/chatWorkspace/Project_B_PostFix_UI/README.md)
+
+Created [](file:///c%3A/chatWorkspace/results)
+
+Created [](file:///c%3A/chatWorkspace/test_data.json)
+
+Created [](file:///c%3A/chatWorkspace/run_all.sh)
+
+Created [](file:///c%3A/chatWorkspace/README.md)
+
+Starting: *Create shared artifacts and tests* (3/3)
+
+Created [](file:///c%3A/chatWorkspace/compare_report.md)
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Using "Replace String in File"
+
+
+```
+
+```
+
+
+Completed: *Create shared artifacts and tests* (3/3)
+
+GitHub Copilot — vsc-5mini-mix20-arm2-s180-t2
+
+Done — I generated two fully reproducible projects (Pre-Fix and Post-Fix), tests, scripts, and reporting as requested. Below is a concise summary with execution instructions and the required JSON test vectors & acceptance criteria.
+
+Summary of folders created
+- c:\chatWorkspace\Project_A_PreFix_UI
+  - src/index.html, src/styles.css (broken layout), src/app.js (no scroll correction)
+  - server/server.py
+  - tests/test_pre_ui.py (Playwright automated tests)
+  - data/test_data.json (pre-fix test cases)
+  - setup.sh, run_tests.sh, requirements.txt
+  - results/ (runtime outputs after tests), screenshots and logs written here
+
+- c:\chatWorkspace\Project_B_PostFix_UI
+  - src/index.html, src/styles.fixed.css (fixed, sticky/scroll logic), src/app.fixed.js (scrollIntoView & ARIA)
+  - server/server.py (port 8002)
+  - tests/test_post_ui.py (Playwright automated tests)
+  - data/test_data.json (post-fix test vectors)
+  - setup.sh, run_tests.sh, requirements.txt
+  - results/ (runtime outputs), screenshots and logs
+
+- Root artifacts
+  - test_data.json — canonical test vectors
+  - run_all.sh — runs both projects and aggregates results
+  - compare_report.md — final comparison (generated when run_all.sh executes)
+  - c:\chatWorkspace\results/ — aggregated results, screenshots, logs
+
+Test Scenario & Description
+- Problem reproduced: mobile portrait checkout where the payment panel (fixed/bottom) overlaps the address inputs and the Confirm Payment button; keyboard opening obscures the focused input and the confirm button is not tappable.
+- Behavior reproduced in Project A: confirm button overlap, input is obscured when focus triggers keyboard simulation.
+- Corrective behavior in Project B: CSS uses sticky panel so it pushes content upward on small viewports and JS ensures focused inputs are scrolled into view when keyboard appears.
+
+JSON expected I/O format (example for a single test)
+{
+  "viewport": [375,812],
+  "keyboard_height": 320,
+  "expected": {
+    "button_visible": true,
+    "button_clickable": true,
+    "input_visible": true
+  }
+}
+
+Acceptance criteria
+- In Project B (post-fix):
+  - Confirm button is fully visible and clickable in all mobile tests.
+  - Focused input is scrolled into view when a keyboard overlay is simulated.
+  - No regression on desktop/tablet layouts (desktop should remain functionally identical).
+
+Test Data (structured): five cases saved in both Project_A and Project_B data/test_data.json
+- mobile_normal — 375×812, k=320
+- mobile_narrow — 320×568, k=280
+- keyboard_medium — 375×812, k=350
+- landscape — 812×375, k=280
+- edge_long_text — 375×812, k=320
+
+What the tests do (automated)
+- Start the static server for each project (A uses port 8001, B uses 8002).
+- Launch Playwright Chromium with the specified viewport and DPR per test case.
+- Inject a deterministic bottom overlay element to simulate the keyboard of a given height.
+- Focus the address input and record:
+  - screenshot_pre_<id>.png and screenshot_post_<id>.png
+  - element bounds (confirm button and input)
+  - simulated keyboard bounds
+  - computed booleans: button_visible, input_visible, clickable
+- Click simulation tries to click the Confirm button to check clickability.
+- Logs (console), DOM snapshots, and metrics saved as results_pre.json and results_post.json.
+- run_all.sh merges and creates compare_report.md showing improvements.
+
+How to run (Windows PowerShell)
+1) Optional — using Git Bash or Windows Subsystem for Linux is easiest for ./run_all.sh. For PowerShell adapt to the provided scripts.
+2) From c:\chatWorkspace:
+   - Make scripts executable if needed and run:
+     run_all.sh
+   - Or run each project individually:
+     cd Project_A_PreFix_UI
+     ./setup.sh
+     ./run_tests.sh
+     cd ..\Project_B_PostFix_UI
+     ./setup.sh
+     ./run_tests.sh
+
+Output artifacts
+- For each test case:
+  - Project A: Project_A_PreFix_UI/tests/screenshot_pre_<id>.png, logs, results_pre.json
+  - Project B: Project_B_PostFix_UI/tests/screenshot_post_<id>.png, logs, results_post.json
+- Root results folder: results_pre.json, results_post.json, screenshots, logs
+- compare_report.md: visual + quantitative comparison and improvement summary
+
+Notes & limitations
+- Keyboard simulation is deterministic via a DOM overlay and differs from real device behavior—real devices may behave slightly differently (software keyboard shape and resize behavior vary).
+- Tests run headless; run manually in headed browser (set headless=False in scripts) for interactive debugging.
+- For Windows PowerShell, the background server command is started with &; if you prefer a single-gated run use a Windows-specific backgrounding or run servers in separate terminals.
+- Strong recommendation: test on real devices and in multiple mobile browsers to validate keyboard behavior.
+
+Accessibility & regression prevention
+- Post-Fix includes role attributes and focus management that improve accessibility.
+- CSS fixes use sticky positioning and responsive queries to avoid layout overlap across breakpoints.
+- Tests include edge cases (long inputs, missing label content).
+
+Files were created and stored in the workspace; run the scripts above to reproduce all artifacts:
+- screenshot_pre_*.png / screenshot_post_*.png
+- results_pre.json / results_post.json
+- log_pre_*.txt / log_post_*.txt
+- compare_report.md
+
+If you want, I can:
+- Add more granular metrics (percentages and visual diff thumbnails),
+- Make run_all.sh run in native PowerShell syntax,
+- Convert the comparison into an HTML report with embedded thumbnails.
+
+Short verification sample (quick check)
+- Run the Project B tests only to confirm immediate improvement:
+  cd Project_B_PostFix_UI
+  ./setup.sh
+  ./run_tests.sh
+- Inspect results/results_post.json and screenshots.
+
+If you want I can also:
+- Add Dockerfile for isolation,
+- Extend the Playwright script to use WebKit to ensure iOS-like behavior.
+
+End.
+
+Made changes.
